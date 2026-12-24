@@ -1,0 +1,138 @@
+{
+  "uid": "mis233-final",
+  "title": "MIS 233 Final Project - Nurullah Esat Heper",
+  "tags": [
+    "mis233"
+  ],
+  "timezone": "browser",
+  "editable": true,
+  "schemaVersion": 41,
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
+  "refresh": "",
+  "panels": [
+    {
+      "id": 1,
+      "type": "nurullahhpr-blindspot-panel",
+      "title": "Temperature at South Campus: what would this monitor miss?",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 14
+      },
+      "datasource": {
+        "type": "nurullahhpr-campusweather-datasource",
+        "uid": "campus-weather"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "nurullahhpr-campusweather-datasource",
+            "uid": "campus-weather"
+          },
+          "location": "south",
+          "variable": "temperature_2m",
+          "operation": "raw"
+        }
+      ],
+      "options": {
+        "strictness": 4,
+        "historyLength": 24,
+        "visiblePart": "test",
+        "lineColor": "blue",
+        "showComparison": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 1
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "type": "nurullahhpr-blindspot-panel",
+      "title": "Random walk from TestData: nothing to learn here",
+      "gridPos": {
+        "x": 0,
+        "y": 14,
+        "w": 12,
+        "h": 12
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "testdata"
+      },
+      "maxDataPoints": 720,
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "testdata"
+          },
+          "scenarioId": "random_walk"
+        }
+      ],
+      "options": {
+        "strictness": 4,
+        "historyLength": 24,
+        "visiblePart": "test",
+        "lineColor": "purple",
+        "showComparison": true
+      },
+      "fieldConfig": {
+        "defaults": {
+          "decimals": 2
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Daily average temperature",
+      "gridPos": {
+        "x": 12,
+        "y": 14,
+        "w": 12,
+        "h": 12
+      },
+      "datasource": {
+        "type": "nurullahhpr-campusweather-datasource",
+        "uid": "campus-weather"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "nurullahhpr-campusweather-datasource",
+            "uid": "campus-weather"
+          },
+          "location": "south",
+          "variable": "temperature_2m",
+          "operation": "daily"
+        },
+        {
+          "refId": "B",
+          "datasource": {
+            "type": "nurullahhpr-campusweather-datasource",
+            "uid": "campus-weather"
+          },
+          "location": "kilyos",
+          "variable": "temperature_2m",
+          "operation": "daily"
+        }
+      ],
+      "options": {},
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    }
+  ]
+}

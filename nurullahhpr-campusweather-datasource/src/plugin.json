@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "datasource",
+  "name": "Campus Weather",
+  "id": "nurullahhpr-campusweather-datasource",
+  "metrics": true,
+  "info": {
+    "description": "Hourly weather for the Boğaziçi University campuses from the Open-Meteo REST API.",
+    "author": {
+      "name": "Nurullah Esat Heper"
+    },
+    "keywords": [
+      "datasource",
+      "weather",
+      "rest api"
+    ],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [],
+    "screenshots": [],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.2.0",
+    "plugins": []
+  }
+}

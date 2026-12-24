@@ -1,0 +1,14 @@
+services:
+  grafana:
+    image: grafana/grafana:13.4.1
+    ports:
+      - 127.0.0.1:3000:3000
+    volumes:
+      - ./nurullahhpr-blindspot-panel/dist:/var/lib/grafana/plugins/nurullahhpr-blindspot-panel
+      - ./nurullahhpr-campusweather-datasource/dist:/var/lib/grafana/plugins/nurullahhpr-campusweather-datasource
+      - ./provisioning:/etc/grafana/provisioning
+    environment:
+      DASHBOARDS_PATH: /etc/grafana/provisioning/dashboards
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: nurullahhpr-blindspot-panel,nurullahhpr-campusweather-datasource
+      GF_AUTH_ANONYMOUS_ENABLED: 'true'
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
